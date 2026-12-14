@@ -12,6 +12,8 @@ public sealed class ProgresoNudos : MonoBehaviour
     private string indicacion;
     private GUIStyle estilo;
 
+    public int Unidos => unidos;
+
     public bool Completados => unidos == nudos.Length;
 
     private void Start()

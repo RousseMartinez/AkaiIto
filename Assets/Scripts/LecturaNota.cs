@@ -60,7 +60,7 @@ public sealed class LecturaNota : MonoBehaviour
 
         if (vista == Vista.Cerrada)
         {
-            if (Cursor.lockState == CursorLockMode.Locked && teclado.tabKey.wasPressedThisFrame)
+            if (interaccion.enabled && Cursor.lockState == CursorLockMode.Locked && teclado.tabKey.wasPressedThisFrame)
                 AbrirPanel(Vista.Registro);
             return;
         }
