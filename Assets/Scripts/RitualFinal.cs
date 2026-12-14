@@ -13,6 +13,7 @@ public sealed class RitualFinal : MonoBehaviour
     [SerializeField] private CamaraYuki camara;
     [SerializeField] private InteraccionYuki interaccion;
     [SerializeField] private LinternaYuki linterna;
+    [SerializeField] private GameObject hiloRitual;
 
     private static readonly string[] Nombres = { "Sota", "Mika", "Emi", "Rei", "Haru" };
     private static readonly string[] Orden = { "Emi", "Haru", "Rei", "Mika" };
@@ -22,7 +23,9 @@ public sealed class RitualFinal : MonoBehaviour
 
     private string mensaje;
     private float hasta;
-    private GUIStyle titulo, texto;
+    private GUIStyle titulo, texto, ranura, boton;
+    private enum VistaPista { Ninguna, Foto, Nota }
+    private VistaPista pistaActiva;
 
     public bool PuertaLiberada => estado == Estado.Salida;
     public bool PartidaTerminada => estado == Estado.Final;
@@ -43,6 +46,7 @@ public sealed class RitualFinal : MonoBehaviour
         }
 
         nombresElegidos.Clear();
+        pistaActiva = VistaPista.Ninguna;
         mensaje = null;
         estado = Estado.Ritual;
         Controles(false);
@@ -69,13 +73,19 @@ public sealed class RitualFinal : MonoBehaviour
         if (estado != Estado.Ritual)
             return;
 
-        if (teclado.escapeKey.wasPressedThisFrame)
+        if (teclado.tabKey.wasPressedThisFrame)
         {
-            estado = Estado.Explorar;
-            mensaje = null;
-            Controles(true);
+            pistaActiva = pistaActiva == VistaPista.Ninguna ? VistaPista.Foto : VistaPista.Ninguna;
             return;
         }
+        if (teclado.escapeKey.wasPressedThisFrame)
+        {
+            Volver();
+            return;
+        }
+        if (pistaActiva != VistaPista.Ninguna)
+            return;
+
         if (teclado.digit1Key.wasPressedThisFrame) Elegir(0);
         if (teclado.digit2Key.wasPressedThisFrame) Elegir(1);
         if (teclado.digit3Key.wasPressedThisFrame) Elegir(2);
@@ -85,6 +95,18 @@ public sealed class RitualFinal : MonoBehaviour
             nombresElegidos.RemoveAt(nombresElegidos.Count - 1);
         if (teclado.enterKey.wasPressedThisFrame || teclado.numpadEnterKey.wasPressedThisFrame)
             Confirmar();
+    }
+
+    private void Volver()
+    {
+        if (pistaActiva != VistaPista.Ninguna)
+        {
+            pistaActiva = VistaPista.Ninguna;
+            return;
+        }
+        estado = Estado.Explorar;
+        mensaje = null;
+        Controles(true);
     }
 
     private void Elegir(int indice)
@@ -112,6 +134,7 @@ public sealed class RitualFinal : MonoBehaviour
             return;
         }
         puerta.Abrir();
+        hiloRitual.SetActive(false);
         estado = Estado.Salida;
         Controles(true);
         Avisar("El hilo se soltó. Cruza la puerta de salida.", 8f);
@@ -122,6 +145,8 @@ public sealed class RitualFinal : MonoBehaviour
         movimiento.enabled = camara.enabled = linterna.enabled = activos;
         if (activos) interaccion.Reanudar();
         else interaccion.enabled = false;
+        Cursor.lockState = activos ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !activos;
     }
 
     private void Avisar(string contenido, float segundos = 4f)
@@ -140,13 +165,15 @@ public sealed class RitualFinal : MonoBehaviour
         }
 
         titulo ??= new GUIStyle(GUI.skin.label) { fontSize = 40, fontStyle = FontStyle.Bold };
-        texto ??= new GUIStyle(GUI.skin.label) { fontSize = 24, wordWrap = true };
+        texto ??= new GUIStyle(GUI.skin.label) { fontSize = 21, wordWrap = true };
+        ranura ??= new GUIStyle(GUI.skin.label) { fontSize = 24, alignment = TextAnchor.MiddleCenter };
+        boton ??= new GUIStyle(GUI.skin.button) { fontSize = 19 };
         Matrix4x4 anterior = GUI.matrix;
         Color colorAnterior = GUI.color;
         float escala = Mathf.Min(Screen.width / 920f, Screen.height / 510f);
         var centro = new Vector3((Screen.width - 920f * escala) / 2f, (Screen.height - 510f * escala) / 2f, 0f);
         GUI.matrix = Matrix4x4.TRS(centro, Quaternion.identity, Vector3.one * escala);
-        GUI.color = new Color(.11f, .07f, .09f, .97f);
+        GUI.color = new Color(.045f, .067f, .074f, .98f);
         GUI.DrawTexture(new Rect(0, 0, 920, 510), Texture2D.whiteTexture);
         GUI.color = Color.white;
 
@@ -159,16 +186,70 @@ public sealed class RitualFinal : MonoBehaviour
         }
         else
         {
-            GUI.Label(new Rect(52, 34, 816, 68), "El último ritual", titulo);
-            GUI.Label(new Rect(52, 112, 816, 76), "Llama a quienes se quedaron, en el orden de la fotografía.", texto);
-            GUI.Label(new Rect(52, 192, 816, 54), "[1] Sota   [2] Mika   [3] Emi   [4] Rei   [5] Haru", texto);
-            GUI.Label(new Rect(52, 260, 816, 70), nombresElegidos.Count == 0
-                ? "Elige cuatro nombres" : string.Join("   →   ", nombresElegidos), texto);
-            GUI.Label(new Rect(52, 339, 816, 70), mensaje ?? "", texto);
-            GUI.Label(new Rect(52, 426, 816, 54), "[Enter] Confirmar     [Retroceso] Borrar     [Esc] Volver", texto);
+            Pintar(new Rect(0, 0, 920, 3), new Color(.56f, .20f, .24f));
+            if (pistaActiva == VistaPista.Ninguna) DibujarRitual();
+            else DibujarPistas();
         }
 
         GUI.color = colorAnterior;
         GUI.matrix = anterior;
+    }
+
+    private void DibujarRitual()
+    {
+        GUI.Label(new Rect(45, 30, 830, 66), "La última campanada", titulo);
+        GUI.Label(new Rect(45, 101, 830, 42), "Pronuncia en orden los nombres de quienes se quedaron.", texto);
+
+        for (int i = 0; i < Orden.Length; i++)
+        {
+            var zona = new Rect(45 + i * 210, 157, 200, 63);
+            bool elegida = i < nombresElegidos.Count;
+            Pintar(zona, elegida ? new Color(.37f, .16f, .21f) : new Color(.16f, .15f, .17f));
+            GUI.Label(zona, elegida ? nombresElegidos[i] : "—", ranura);
+        }
+
+        bool previo = GUI.enabled;
+        for (int i = 0; i < Nombres.Length; i++)
+        {
+            GUI.enabled = previo && nombresElegidos.Count < Orden.Length && !nombresElegidos.Contains(Nombres[i]);
+            if (GUI.Button(new Rect(45 + i * 168, 240, 157, 45), $"[{i+1}] {Nombres[i]}", boton))
+                Elegir(i);
+        }
+        GUI.enabled = previo;
+
+        if (GUI.Button(new Rect(45, 368, 190, 45), "Borrar selección", boton))
+        {
+            nombresElegidos.Clear();
+            mensaje = null;
+        }
+        if (GUI.Button(new Rect(251, 368, 190, 45), "Confirmar", boton)) Confirmar();
+        if (GUI.Button(new Rect(458, 368, 226, 45), "Consultar pistas [Tab]", boton))
+            pistaActiva = VistaPista.Foto;
+        if (GUI.Button(new Rect(701, 368, 174, 45), "Volver [Esc]", boton)) Volver();
+        GUI.color = new Color(1f, .65f, .66f);
+        GUI.Label(new Rect(45, 304, 830, 52), mensaje ?? "", texto);
+        GUI.color = Color.white;
+        GUI.Label(new Rect(45, 440, 830, 32), "Enter confirma. Retroceso quita el último nombre.", texto);
+    }
+
+    private void DibujarPistas()
+    {
+        string encabezado = pistaActiva == VistaPista.Foto ? "Fotografía de 1998" : "Nota de Rei";
+        GUI.Label(new Rect(45, 25, 830, 65), encabezado, titulo);
+        if (pistaActiva == VistaPista.Foto)
+            GUI.DrawTexture(new Rect(45, 91, 830, 338), pistas.Foto, ScaleMode.ScaleToFit);
+        else
+            GUI.Label(new Rect(45, 114, 810, 302), LecturaNota.TextoDeLaNota, texto);
+
+        if (GUI.Button(new Rect(45, 443, 150, 43), "Fotografía", boton)) pistaActiva = VistaPista.Foto;
+        if (GUI.Button(new Rect(213, 443, 150, 43), "Nota de Rei", boton)) pistaActiva = VistaPista.Nota;
+        if (GUI.Button(new Rect(609, 443, 266, 43), "Volver al ritual [Tab]", boton)) Volver();
+    }
+
+    private static void Pintar(Rect rectangulo, Color color)
+    {
+        GUI.color = color;
+        GUI.DrawTexture(rectangulo, Texture2D.whiteTexture);
+        GUI.color = Color.white;
     }
 }

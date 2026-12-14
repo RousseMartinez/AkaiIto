@@ -13,6 +13,13 @@ public sealed class LecturaNota : MonoBehaviour
     [SerializeField] private GameObject campanilla;
     [SerializeField] private AudioSource sonidoCampanilla;
 
+    public Texture2D Foto => foto;
+
+    public const string TextoDeLaNota = "Después del primer ensayo, Sota salió antes de que sonara la primera campanada. " +
+            "Los otros cuatro se quedaron. Una campanada por cada nombre.\n\n" +
+            "Si tienes que abrir la salida, di sus nombres en el orden de la foto, de izquierda a derecha. " +
+            "Di solo los de quienes se quedaron.";
+
     private enum Vista { Cerrada, Nota, Foto, Registro }
     private Vista vista;
     private bool tieneNota, tieneFoto, tieneCampanilla;
@@ -125,10 +132,7 @@ public sealed class LecturaNota : MonoBehaviour
                 "Campanilla: " + (tieneCampanilla ? "recogida" : "pendiente"), cuerpo);
         else
         GUI.Label(new Rect(96f, 164f, 800f, 326f),
-            "Después del primer ensayo, Sota salió antes de que sonara la primera campanada. " +
-            "Los otros cuatro se quedaron. Una campanada por cada nombre.\n\n" +
-            "Si tienes que abrir la salida, di sus nombres en el orden de la foto, de izquierda a derecha. " +
-            "Di solo los de quienes se quedaron.", cuerpo);
+            TextoDeLaNota, cuerpo);
         string controles = (tieneFoto ? "[1] Foto     " : "") +
             (tieneNota ? "[2] Nota     " : "") + "[E / Tab] Volver";
         GUI.Label(new Rect(96f, 496f, 800f, 46f), controles, pie);
