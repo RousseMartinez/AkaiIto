@@ -18,7 +18,7 @@ public sealed class MenuPartida : MonoBehaviour
 
     private const string Volumen = "AkaiIto.Volumen";
     private const string Archivo = "AkaiIto.Archivo.V1";
-    private enum Pantalla { Inicio, Jugando, Pausa, Opciones }
+    private enum Pantalla { Inicio, Introduccion, Jugando, Pausa, Opciones }
     private Pantalla pantalla, volverOpciones;
     private CharacterController yuki;
     private GUIStyle boton, titulo, texto;
@@ -157,7 +157,7 @@ public sealed class MenuPartida : MonoBehaviour
             if (Boton(148, 286, "Nueva partida"))
             {
                 BorrarPartida();
-                Cambiar(Pantalla.Jugando);
+                Cambiar(Pantalla.Introduccion);
             }
             bool habilitado = GUI.enabled;
             GUI.enabled = PlayerPrefs.HasKey(Archivo);
@@ -166,6 +166,14 @@ public sealed class MenuPartida : MonoBehaviour
             GUI.enabled = habilitado;
             if (Boton(148, 418, "Opciones")) MostrarOpciones();
             if (Boton(148, 484, "Salir")) Application.Quit();
+        }
+        else if (pantalla == Pantalla.Introduccion)
+        {
+            var narracion = new GUIStyle(texto) { wordWrap = true, fontSize = 24 };
+            GUI.Label(new Rect(330, 170, 650, 75), "Después del timbre", titulo);
+            GUI.Label(new Rect(330, 262, 620, 122),
+                "Cuando Yuki abrió los ojos, el aula estaba vacía. El reloj seguía detenido y en la escuela solo se oía la lluvia.", narracion);
+            if (Boton(330, 428, "Levantarse")) Cambiar(Pantalla.Jugando);
         }
         else if (pantalla == Pantalla.Pausa)
         {

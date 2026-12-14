@@ -24,6 +24,7 @@ public sealed class RitualFinal : MonoBehaviour
     private float hasta;
     private GUIStyle titulo, texto;
 
+    public bool PuertaLiberada => estado == Estado.Salida;
     public bool PartidaTerminada => estado == Estado.Final;
 
     public void Examinar()

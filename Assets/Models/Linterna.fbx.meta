@@ -1,0 +1,33 @@
+fileFormatVersion: 2
+guid: d9c7c40637a89217466db0d1f3140ac2
+ModelImporter:
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Linterna_M00
+    second: {fileID: 2100000, guid: b8e1706bc215f3ab7bc402ad77490017, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Linterna_M01
+    second: {fileID: 2100000, guid: c1ab6d1c3796cb0a4040bf5eaa812d16, type: 2}
+  serializedVersion: 22200
+  materials:
+    materialImportMode: 1
+  meshes:
+    globalScale: 1
+    useFileUnits: 1
+    preserveHierarchy: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    isReadable: 1
+    bakeAxisConversion: 0
+  tangentSpace:
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 0
+  animationType: 0
+  avatarSetup: 0
+  autoGenerateAvatarMappingIfUnspecified: 1

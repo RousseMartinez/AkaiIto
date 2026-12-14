@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public sealed class ProgresoNudos : MonoBehaviour
 {
+    [SerializeField] private AudioAkai audioAkai;
     [SerializeField] private Camera primeraPersona;
     [SerializeField] private Light linterna;
     [SerializeField] private InteraccionYuki interaccion;
@@ -64,6 +65,7 @@ public sealed class ProgresoNudos : MonoBehaviour
 
         nudo.gameObject.SetActive(false);
         unidos++;
+        audioAkai.Hilo();
         if (!Completados)
             nudos[unidos].gameObject.SetActive(true);
         indicacion = null;
@@ -74,7 +76,6 @@ public sealed class ProgresoNudos : MonoBehaviour
         if (!interaccion.enabled)
             return;
 
-        GUI.Box(new Rect(18f, Screen.height - 94f, 190f, 34f), $"{unidos}/{nudos.Length} nudos");
         if (string.IsNullOrEmpty(indicacion))
             return;
 

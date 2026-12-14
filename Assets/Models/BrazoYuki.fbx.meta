@@ -1,0 +1,53 @@
+fileFormatVersion: 2
+guid: ad44795e1d3ac07e719264c806844605
+ModelImporter:
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yuki_M07
+    second: {fileID: 2100000, guid: ddd7bdfcadd0556f3b17578417154e0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yuki_M08
+    second: {fileID: 2100000, guid: 6693f2d7ac1567f2cfe40246d2074572, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yuki_M09
+    second: {fileID: 2100000, guid: 5843ff153bca8d3034faa2816b2adbef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yuki_M10
+    second: {fileID: 2100000, guid: f60098f9bb5c436ba34c74e17bdc970f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yuki_M11
+    second: {fileID: 2100000, guid: f6eaabe20352eb8cbc46f3d4c7eb8199, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Yuki_M12
+    second: {fileID: 2100000, guid: 1ea05935024a42ecaf4c6178609ccd69, type: 2}
+  serializedVersion: 22200
+  materials:
+    materialImportMode: 1
+  meshes:
+    globalScale: 1
+    useFileUnits: 1
+    preserveHierarchy: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    isReadable: 1
+    bakeAxisConversion: 0
+  tangentSpace:
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 0
+  animationType: 0
+  avatarSetup: 0
+  autoGenerateAvatarMappingIfUnspecified: 1

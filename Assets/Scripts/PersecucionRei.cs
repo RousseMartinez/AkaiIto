@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public sealed class PersecucionRei : MonoBehaviour
 {
+    [SerializeField] private AudioAkai audioAkai;
     [SerializeField] private ProgresoNudos nudos;
     [SerializeField] private MovimientoYuki movimiento;
     [SerializeField] private CamaraYuki camara;
@@ -54,6 +55,7 @@ public sealed class PersecucionRei : MonoBehaviour
             malla = NavMesh.AddNavMeshData(datos);
     }
 
+    public bool Persiguiendo => estado == Estado.Persigue;
     public bool ASalvoEnArchivo => estado == Estado.ASalvo;
 
     public void RestaurarRefugio()
@@ -127,6 +129,7 @@ public sealed class PersecucionRei : MonoBehaviour
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             estado = Estado.Derrota;
+            audioAkai.Golpe();
             OcultarRei();
             movimiento.enabled = camara.enabled = linterna.enabled = interaccion.enabled = false;
             Cursor.lockState = CursorLockMode.None;

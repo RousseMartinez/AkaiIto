@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public sealed class LecturaNota : MonoBehaviour
 {
+    [SerializeField] private AudioAkai audioAkai;
     [SerializeField] private MovimientoYuki movimiento;
     [SerializeField] private CamaraYuki camara;
     [SerializeField] private InteraccionYuki interaccion;
@@ -34,12 +35,14 @@ public sealed class LecturaNota : MonoBehaviour
     public void Abrir()
     {
         tieneNota = true;
+        audioAkai.Papel();
         AbrirPanel(Vista.Nota);
     }
 
     public void AbrirFoto()
     {
         tieneFoto = true;
+        audioAkai.Papel();
         AbrirPanel(Vista.Foto);
     }
 
@@ -94,12 +97,7 @@ public sealed class LecturaNota : MonoBehaviour
 
     private void OnGUI()
     {
-        if (vista == Vista.Cerrada)
-        {
-            int pistas = (tieneFoto ? 1 : 0) + (tieneNota ? 1 : 0) + (tieneCampanilla ? 1 : 0);
-            GUI.Box(new Rect(18f, Screen.height - 52f, 190f, 34f), $"{pistas}/3 pistas    [Tab] Registro");
-            return;
-        }
+        if (vista == Vista.Cerrada) return;
 
         titulo ??= new GUIStyle(GUI.skin.label) { fontSize = 40, fontStyle = FontStyle.Bold };
         cuerpo ??= new GUIStyle(GUI.skin.label) { fontSize = 29, wordWrap = true };

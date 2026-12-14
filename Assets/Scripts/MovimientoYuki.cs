@@ -8,6 +8,9 @@ public sealed class MovimientoYuki : MonoBehaviour
     [SerializeField] float correr = 4.3f;
     CharacterController controlador;
     float velocidadVertical;
+    public bool EnMarcha { get; private set; }
+
+    void OnDisable() => EnMarcha = false;
 
     void Awake() => controlador = GetComponent<CharacterController>();
 
@@ -22,6 +25,10 @@ public sealed class MovimientoYuki : MonoBehaviour
         float velocidad = teclado.leftShiftKey.isPressed || teclado.rightShiftKey.isPressed ? correr : caminar;
         if (controlador.isGrounded && velocidadVertical < 0f) velocidadVertical = -2f;
         velocidadVertical += Physics.gravity.y * Time.deltaTime;
+        Vector3 antes = transform.position;
         controlador.Move((direccion * velocidad + Vector3.up * velocidadVertical) * Time.deltaTime);
+        Vector3 avance = transform.position - antes;
+        avance.y = 0f;
+        EnMarcha = controlador.isGrounded && avance.sqrMagnitude > .000004f;
     }
 }

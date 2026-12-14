@@ -7,6 +7,7 @@ public sealed class CamaraYuki : MonoBehaviour
     [SerializeField] Camera primera;
     [SerializeField] Camera tercera;
     [SerializeField] GameObject modelo;
+    [SerializeField] GameObject modeloPrimeraPersona;
     [SerializeField] float sensibilidad = .11f;
     [SerializeField] Vector3 posicionTrasera = new(.4f, .22f, -2.4f);
     bool vistaTrasera;
@@ -46,6 +47,8 @@ public sealed class CamaraYuki : MonoBehaviour
         bool usarTercera = vistaTrasera && distancia > .85f;
         primera.enabled = !usarTercera;
         tercera.enabled = usarTercera;
+        if (modeloPrimeraPersona.activeSelf == usarTercera)
+            modeloPrimeraPersona.SetActive(!usarTercera);
         if (modelo.activeSelf != usarTercera) modelo.SetActive(usarTercera);
         if (usarTercera) tercera.transform.position = pivote.position + direccion * distancia;
     }

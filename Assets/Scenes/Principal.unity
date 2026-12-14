@@ -586,7 +586,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2101070011}
   m_Father: {fileID: 704874990}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &438665980
@@ -1051,6 +1052,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a19faca28a863b4a82ac256e016a490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LinternaYuki
+  audioAkai: {fileID: 2101070202}
 --- !u!1 &704874989
 GameObject:
   m_ObjectHideFlags: 0
@@ -1842,6 +1844,7 @@ MonoBehaviour:
   modelo: {fileID: 852500295}
   sensibilidad: 0.11
   posicionTrasera: {x: 0.4, y: 0.22, z: -2.4}
+  modeloPrimeraPersona: {fileID: 2101070010}
 --- !u!114 &1549373549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3652,6 +3655,7 @@ MonoBehaviour:
   foto: {fileID: 2800000, guid: 1b6c4efc349db433a641ab33a0ef3005, type: 3}
   campanilla: {fileID: 2101010020}
   sonidoCampanilla: {fileID: 2101010090}
+  audioAkai: {fileID: 2101070202}
 --- !u!114 &2101000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4176,6 +4180,7 @@ MonoBehaviour:
   - {fileID: 2101020102}
   - {fileID: 2101020202}
   - {fileID: 2101020302}
+  audioAkai: {fileID: 2101070202}
 --- !u!1 &2101020100
 GameObject:
   m_ObjectHideFlags: 0
@@ -5315,6 +5320,7 @@ MonoBehaviour:
   pasillo: {fileID: 2101030012}
   archivo: {fileID: 2101030022}
   sonido: {fileID: 2101030033}
+  audioAkai: {fileID: 2101070202}
 --- !u!1 &2101030040
 GameObject:
   m_ObjectHideFlags: 0
@@ -10079,6 +10085,495 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &2101070010
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070011}
+  m_Layer: 0
+  m_Name: Mano, hilo rojo y linterna de Yuki
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070011
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.3, y: -0.27, z: 0.41}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 2101070021}
+  - {fileID: 2101070031}
+  - {fileID: 2101070041}
+  m_Father: {fileID: 412852122}
+--- !u!1001 &2101070020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2101070011}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.007
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.016
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.028
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.86
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.86
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.86
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+--- !u!4 &2101070021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ad44795e1d3ac07e719264c806844605, type: 3}
+  m_PrefabInstance: {fileID: 2101070020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2101070030
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2101070011}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.014
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.70710678
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70710678
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+--- !u!4 &2101070031 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d9c7c40637a89217466db0d1f3140ac2, type: 3}
+  m_PrefabInstance: {fileID: 2101070030}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2101070040
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070041}
+  - component: {fileID: 2101070042}
+  - component: {fileID: 2101070043}
+  m_Layer: 2
+  m_Name: Hilo rojo en la muñeca
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070041
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.007, y: -0.018, z: 0.016}
+  m_LocalScale: {x: 0.064, y: 0.067, z: 0.018}
+  m_Children: []
+  m_Father: {fileID: 2101070011}
+--- !u!33 &2101070042
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070040}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &2101070043
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070040}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 49e1f19c6fabfb32c05801ffefe29592, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2101070100
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070101}
+  - component: {fileID: 2101070102}
+  - component: {fileID: 2101070103}
+  m_Layer: 0
+  m_Name: HUD y presentación de Yuki
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070101
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &2101070102
+MonoBehaviour:
+  m_GameObject: {fileID: 2101070100}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: d3b151ec5e7c57f4af860813de79c522, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::HudAkai
+  pistas: {fileID: 2101000003}
+  nudos: {fileID: 2101020002}
+  rei: {fileID: 2101030032}
+  ritual: {fileID: 2101040015}
+  interaccion: {fileID: 2101000002}
+--- !u!114 &2101070103
+MonoBehaviour:
+  m_GameObject: {fileID: 2101070100}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e510daee9a05e6aacdf42d9a433d56e, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::PresentacionYuki
+  movimiento: {fileID: 1549373549}
+  modeloExterior: {fileID: 852500295}
+  mano: {fileID: 2101070011}
+--- !u!1 &2101070200
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070201}
+  - component: {fileID: 2101070202}
+  - component: {fileID: 2101070203}
+  - component: {fileID: 2101070204}
+  m_Layer: 0
+  m_Name: Audio de acciones y pasos
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070201
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &2101070202
+MonoBehaviour:
+  m_GameObject: {fileID: 2101070200}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 6b2daa6fba9652ad92539b7ed24d11f7, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::AudioAkai
+  movimiento: {fileID: 1549373549}
+  efectos: {fileID: 2101070203}
+  pisadas: {fileID: 2101070204}
+  pasos: {fileID: 8300000, guid: 2afcec3f056268288dbe3ea7cf0df4bc, type: 3}
+  carrera: {fileID: 8300000, guid: 6ceb6b09948dafe5b83867063f4ab29e, type: 3}
+  interruptor: {fileID: 8300000, guid: a97adc0bda738b1281af39c20efff61c, type: 3}
+  papel: {fileID: 8300000, guid: 57b5f81c6cd5af5e8decd3791b1cd388, type: 3}
+  hilo: {fileID: 8300000, guid: ec5bcd4d860c3121f583798167c583de, type: 3}
+  golpe: {fileID: 8300000, guid: 75f9c8b27d5f07a4e345ee9767125252, type: 3}
+--- !u!82 &2101070203
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070200}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.9
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Priority: 128
+  Pan2D: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+--- !u!82 &2101070204
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070200}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.43
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Priority: 128
+  Pan2D: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+--- !u!1 &2101070300
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070301}
+  m_Layer: 0
+  m_Name: Ambiente de la escuela
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070301
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 2101070311}
+  - {fileID: 2101070321}
+  - {fileID: 2101070331}
+  m_Father: {fileID: 0}
+--- !u!1 &2101070310
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070311}
+  - component: {fileID: 2101070312}
+  m_Layer: 0
+  m_Name: Música ambiental
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070311
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070310}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 2101070301}
+--- !u!82 &2101070312
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070310}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 7266bbef4eeb41bfcbf390de61012ebe, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Priority: 128
+  Pan2D: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+--- !u!1 &2101070320
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070321}
+  - component: {fileID: 2101070322}
+  m_Layer: 0
+  m_Name: Viento
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070321
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070320}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 2101070301}
+--- !u!82 &2101070322
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070320}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 77d6744ce566dbdbc5e957d8b4c0d531, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.21
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Priority: 128
+  Pan2D: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+--- !u!1 &2101070330
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2101070331}
+  - component: {fileID: 2101070332}
+  m_Layer: 0
+  m_Name: Zumbido fluorescente
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &2101070331
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 2101070330}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 2101070301}
+--- !u!82 &2101070332
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101070330}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 4fe1facea3be3822071ba25f4ff3a94e, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.14
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Priority: 128
+  Pan2D: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -10111,3 +10606,6 @@ SceneRoots:
   - {fileID: 2101060381}
   - {fileID: 2101060401}
   - {fileID: 2101060501}
+  - {fileID: 2101070101}
+  - {fileID: 2101070201}
+  - {fileID: 2101070301}
