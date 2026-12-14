@@ -16,6 +16,13 @@ public sealed class ProgresoNudos : MonoBehaviour
 
     public bool Completados => unidos == nudos.Length;
 
+    public void RestaurarDosNudos()
+    {
+        unidos = 2;
+        for (int i = 0; i < nudos.Length; i++)
+            nudos[i].gameObject.SetActive(i == unidos);
+    }
+
     private void Start()
     {
         for (int i = 1; i < nudos.Length; i++)

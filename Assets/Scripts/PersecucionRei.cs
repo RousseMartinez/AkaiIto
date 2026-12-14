@@ -54,8 +54,23 @@ public sealed class PersecucionRei : MonoBehaviour
             malla = NavMesh.AddNavMeshData(datos);
     }
 
+    public bool ASalvoEnArchivo => estado == Estado.ASalvo;
+
+    public void RestaurarRefugio()
+    {
+        estado = Estado.ASalvo;
+        OcultarRei();
+    }
+
     private void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            if (rei.enabled && rei.isOnNavMesh)
+                rei.isStopped = true;
+            return;
+        }
+
         if (estado == Estado.Derrota)
         {
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)

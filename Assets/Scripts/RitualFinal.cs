@@ -24,6 +24,8 @@ public sealed class RitualFinal : MonoBehaviour
     private float hasta;
     private GUIStyle titulo, texto;
 
+    public bool PartidaTerminada => estado == Estado.Final;
+
     public void Examinar()
     {
         if (estado == Estado.Salida)
@@ -152,7 +154,7 @@ public sealed class RitualFinal : MonoBehaviour
             GUI.Label(new Rect(52, 65, 816, 68), "Akai Ito", titulo);
             GUI.Label(new Rect(52, 161, 816, 170),
                 "La puerta cedió. Yuki salió al amanecer.\n\nPor primera vez desde 1998, nadie respondió al timbre.", texto);
-            GUI.Label(new Rect(52, 398, 816, 65), "[R] Jugar de nuevo", texto);
+            GUI.Label(new Rect(52, 398, 816, 65), "[R] Volver al menú", texto);
         }
         else
         {

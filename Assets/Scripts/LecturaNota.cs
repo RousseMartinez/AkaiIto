@@ -15,6 +15,16 @@ public sealed class LecturaNota : MonoBehaviour
     private enum Vista { Cerrada, Nota, Foto, Registro }
     private Vista vista;
     private bool tieneNota, tieneFoto, tieneCampanilla;
+    public int EstadoGuardado => (tieneNota ? 1 : 0) | (tieneFoto ? 2 : 0) | (tieneCampanilla ? 4 : 0);
+
+    public void RestaurarPistas(int estado)
+    {
+        tieneNota = (estado & 1) != 0;
+        tieneFoto = (estado & 2) != 0;
+        tieneCampanilla = (estado & 4) != 0;
+        campanilla.SetActive(!tieneCampanilla);
+    }
+
     public bool TodasRecogidas => tieneNota && tieneFoto && tieneCampanilla;
     private int fotogramaApertura;
     private GUIStyle titulo;

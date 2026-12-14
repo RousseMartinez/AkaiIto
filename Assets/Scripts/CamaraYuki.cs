@@ -18,12 +18,6 @@ public sealed class CamaraYuki : MonoBehaviour
     {
         var teclado = Keyboard.current;
         var raton = Mouse.current;
-        if (teclado != null && teclado.escapeKey.wasPressedThisFrame)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            return;
-        }
         if (Cursor.lockState != CursorLockMode.Locked)
         {
             if (raton != null && raton.leftButton.wasPressedThisFrame) CapturarCursor();
