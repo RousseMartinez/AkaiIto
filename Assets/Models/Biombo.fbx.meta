@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: 5e930c92fc39175647a2c37b146a7c3c
+ModelImporter:
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Biombo_M00
+    second: {fileID: 2100000, guid: ca25eec6ef61ce06ad4277591d293a48, type: 2}
+  serializedVersion: 22200
+  materials:
+    materialImportMode: 1
+  meshes:
+    globalScale: 1
+    useFileUnits: 1
+    preserveHierarchy: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    isReadable: 1
+    bakeAxisConversion: 0
+  tangentSpace:
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 0
+  animationType: 0
+  avatarSetup: 0
+  autoGenerateAvatarMappingIfUnspecified: 1
