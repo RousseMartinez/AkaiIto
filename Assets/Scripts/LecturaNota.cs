@@ -15,6 +15,7 @@ public sealed class LecturaNota : MonoBehaviour
     private enum Vista { Cerrada, Nota, Foto, Registro }
     private Vista vista;
     private bool tieneNota, tieneFoto, tieneCampanilla;
+    public bool TodasRecogidas => tieneNota && tieneFoto && tieneCampanilla;
     private int fotogramaApertura;
     private GUIStyle titulo;
     private GUIStyle cuerpo;
