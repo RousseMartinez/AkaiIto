@@ -24,6 +24,9 @@ public sealed class PersecucionRei : MonoBehaviour
     private Vector3 salidaRei, puntoReintento;
     private Quaternion giroReintento;
     private float espera;
+    private float siguienteConsulta;
+    private const float IntervaloRuta = .18f;
+    private NavMeshQueryFilter filtroRei;
 
     private void Awake()
     {
@@ -41,6 +44,7 @@ public sealed class PersecucionRei : MonoBehaviour
 
         var ajustes = NavMesh.GetSettingsByIndex(0);
         rei.agentTypeID = ajustes.agentTypeID;
+        filtroRei = new NavMeshQueryFilter { agentTypeID = rei.agentTypeID, areaMask = rei.areaMask };
         var suelo = new NavMeshBuildSource {
             shape = NavMeshBuildSourceShape.Box,
             size = pasillo.size,
@@ -110,10 +114,16 @@ public sealed class PersecucionRei : MonoBehaviour
         destino.x = Mathf.Clamp(destino.x, pasillo.bounds.min.x + .3f, pasillo.bounds.max.x - .3f);
         destino.z = Mathf.Clamp(destino.z, pasillo.bounds.min.z + .3f, pasillo.bounds.max.z - .3f);
         destino.y = salidaRei.y;
-        if (rei.enabled && rei.isOnNavMesh && BuscarPunto(destino, out var punto))
+        if (rei.enabled && rei.isOnNavMesh)
         {
-            rei.isStopped = false;
-            rei.SetDestination(punto.position);
+            // El agente sigue la ruta actual mientras espera el siguiente cálculo.
+            if (rei.isStopped) rei.isStopped = false;
+            if (Time.time >= siguienteConsulta)
+            {
+                siguienteConsulta = Time.time + IntervaloRuta;
+                if (BuscarPunto(destino, out var punto))
+                    rei.SetDestination(punto.position);
+            }
         }
         else
         {
@@ -139,14 +149,14 @@ public sealed class PersecucionRei : MonoBehaviour
 
     private bool BuscarPunto(Vector3 posicion, out NavMeshHit punto)
     {
-        return NavMesh.SamplePosition(posicion, out punto, .65f,
-            new NavMeshQueryFilter { agentTypeID = rei.agentTypeID, areaMask = rei.areaMask });
+        return NavMesh.SamplePosition(posicion, out punto, .65f, filtroRei);
     }
 
     private void Iniciar()
     {
         estado = Estado.Persigue;
         espera = .85f;
+        siguienteConsulta = Time.time;
         rei.transform.SetPositionAndRotation(salidaRei, Quaternion.LookRotation(Vector3.back));
         rei.gameObject.SetActive(true);
         if (malla.valid && BuscarPunto(salidaRei, out var punto))

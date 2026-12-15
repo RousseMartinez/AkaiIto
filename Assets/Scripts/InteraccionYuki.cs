@@ -6,6 +6,7 @@ public sealed class InteraccionYuki : MonoBehaviour
     [SerializeField] private Transform origen;
     [SerializeField] private float alcance = 2.5f;
     private ObjetoInteractivo enfocado;
+    private Collider ultimoCollider;
     private GUIStyle estilo;
     private int fotogramaReanudado = -1;
 
@@ -17,17 +18,37 @@ public sealed class InteraccionYuki : MonoBehaviour
 
     private void LateUpdate()
     {
-        enfocado = null;
         if (Time.frameCount == fotogramaReanudado || Cursor.lockState != CursorLockMode.Locked)
+        {
+            LimpiarEnfoque();
             return;
+        }
 
         if (!Physics.Raycast(origen.position, origen.forward, out RaycastHit impacto,
             alcance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            LimpiarEnfoque();
             return;
+        }
 
-        enfocado = impacto.collider.GetComponent<ObjetoInteractivo>();
-        if (enfocado && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        // El raycast sigue la mirada. Solo buscamos el componente al cambiar de collider.
+        if (impacto.collider != ultimoCollider)
+        {
+            ultimoCollider = impacto.collider;
+            enfocado = ultimoCollider.GetComponent<ObjetoInteractivo>();
+        }
+
+        var teclado = Keyboard.current;
+        if (enfocado && teclado != null && teclado.eKey.wasPressedThisFrame)
             enfocado.Usar();
+    }
+
+    private void OnDisable() => LimpiarEnfoque();
+
+    private void LimpiarEnfoque()
+    {
+        ultimoCollider = null;
+        enfocado = null;
     }
 
     private void OnGUI()

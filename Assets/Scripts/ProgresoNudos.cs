@@ -7,6 +7,7 @@ public sealed class ProgresoNudos : MonoBehaviour
     [SerializeField] private Camera primeraPersona;
     [SerializeField] private Light linterna;
     [SerializeField] private InteraccionYuki interaccion;
+    [SerializeField] private LecturaNota pistas;
     [SerializeField] private NudoPerspectiva[] nudos;
 
     private int unidos;
@@ -39,6 +40,13 @@ public sealed class ProgresoNudos : MonoBehaviour
         var nudo = nudos[unidos];
         if (!nudo.EstaCerca(primeraPersona))
             return;
+
+        // El segundo nudo solo cede cuando Yuki tiene lo necesario para el ritual.
+        if (unidos == 1 && !pistas.TodasRecogidas)
+        {
+            indicacion = "Reúne las tres pistas antes de unir este nudo";
+            return;
+        }
 
         if (!primeraPersona.enabled)
         {
